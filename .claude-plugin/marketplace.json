@@ -4,7 +4,7 @@
   "description": "The TikTok agent skill pack for Antigravity and Claude Code",
   "owner": {
     "name": "Alkhaya",
-    "url": "https://github.com/alkhayaadity"
+    "url": "https://github.com/kayta213"
   },
   "plugins": [
     {
@@ -12,7 +12,7 @@
       "description": "Thirteen skills that run a TikTok account, including a 2-second scored hook panel, TikTok Search SEO caption linter, viral outlier researcher, Reply-with-Video script generator, and humanizer.",
       "source": "./",
       "category": "productivity",
-      "homepage": "https://github.com/alkhayaadity/tiktok-agent-skill"
+      "homepage": "https://github.com/kayta213/tiktok-agent-skill"
     }
   ]
 }

@@ -5,10 +5,10 @@
   "version": "1.0.0",
   "author": {
     "name": "Alkhaya",
-    "url": "https://github.com/alkhayaadity"
+    "url": "https://github.com/kayta213"
   },
-  "homepage": "https://github.com/alkhayaadity/tiktok-agent-skill",
-  "repository": "https://github.com/alkhayaadity/tiktok-agent-skill",
+  "homepage": "https://github.com/kayta213/tiktok-agent-skill",
+  "repository": "https://github.com/kayta213/tiktok-agent-skill",
   "suggestedPrompts": [
     "Write a TikTok video script with 3 scored hook options and a 2-second beat sheet",
     "Lint my TikTok caption for the 100-char overlay preview, SEO keywords, and hashtags",

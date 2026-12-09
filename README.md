@@ -15,7 +15,7 @@ One skill writes your video scripts off [26 TikTok-native hook formulas](skills/
 Copy the 13 `tt-*` folders into `~/.gemini/config/skills/` (or install the repo as a plugin via `plugin.json`):
 
 ```bash
-git clone https://github.com/alkhayaadity/tiktok-agent-skill.git
+git clone https://github.com/kayta213/tiktok-agent-skill.git
 cp -r tiktok-agent-skill/skills/tt-* ~/.gemini/config/skills/
 mkdir -p ~/.gemini/config/tiktok
 cp tiktok-agent-skill/templates/voice.md ~/.gemini/config/tiktok/voice.md
@@ -24,7 +24,7 @@ cp tiktok-agent-skill/templates/voice.md ~/.gemini/config/tiktok/voice.md
 On Windows PowerShell:
 
 ```powershell
-git clone https://github.com/alkhayaadity/tiktok-agent-skill.git
+git clone https://github.com/kayta213/tiktok-agent-skill.git
 New-Item -ItemType Directory -Force "$HOME\.gemini\config\skills", "$HOME\.gemini\config\tiktok" | Out-Null
 Copy-Item -Recurse tiktok-agent-skill\skills\tt-* "$HOME\.gemini\config\skills\"
 Copy-Item tiktok-agent-skill\templates\voice.md "$HOME\.gemini\config\tiktok\voice.md"
@@ -35,7 +35,7 @@ Copy-Item tiktok-agent-skill\templates\voice.md "$HOME\.gemini\config\tiktok\voi
 Install directly into `~/.claude/skills/`:
 
 ```bash
-git clone https://github.com/alkhayaadity/tiktok-agent-skill.git
+git clone https://github.com/kayta213/tiktok-agent-skill.git
 cp -r tiktok-agent-skill/skills/tt-* ~/.claude/skills/
 mkdir -p ~/.claude/tiktok
 cp tiktok-agent-skill/templates/voice.md ~/.claude/tiktok/voice.md
@@ -329,13 +329,13 @@ skills/tt-*/SKILL.md                   All 13 TikTok workflow skills
 ## Attribution & Alkhaya Social Agent Skill Suite
 
 - **Attribution (MIT License):** Architecture, verification honesty, 3-pass humanizer / 5-check detection structure, and the base English slop lexicon are derived from Jake Schincariol's [`instagram-agent-skill`](https://github.com/Jakeschincariol/instagram-agent-skill) (`Copyright (c) 2026 Jake Schincariol`, MIT License).
-- **Maintainer:** Built and maintained by **Alkhaya** ([github.com/alkhayaadity](https://github.com/alkhayaadity) | [lynk.id/al_zy](https://lynk.id/al_zy) | IG `@adityalkhaya` | TikTok `@zerovibecode` | YouTube `@mulaicodedari0`).
+- **Maintainer:** Built and maintained by **Alkhaya** ([github.com/kayta213](https://github.com/kayta213) | [lynk.id/al_zy](https://lynk.id/al_zy) | IG `@adityalkhaya` | TikTok `@zerovibecode` | YouTube `@mulaicodedari0`).
 - **Companion Repositories:**
-  - [`tiktok-agent-skill`](https://github.com/alkhayaadity/tiktok-agent-skill) (13 TikTok skills, `tt-*`)
-  - [`youtube-agent-skill`](https://github.com/alkhayaadity/youtube-agent-skill) (13 YouTube skills, `yt-*`)
-  - [`facebook-agent-skill`](https://github.com/alkhayaadity/facebook-agent-skill) (13 Facebook skills, `fb-*`)
-  - [`threads-agent-skill`](https://github.com/alkhayaadity/threads-agent-skill) (12 Meta Threads skills, `th-*`)
-  - [`instagram-agent-skill` (fork)](https://github.com/alkhayaadity/instagram-agent-skill) (upstream by Jake Schincariol)
+  - [`tiktok-agent-skill`](https://github.com/kayta213/tiktok-agent-skill) (13 TikTok skills, `tt-*`)
+  - [`youtube-agent-skill`](https://github.com/kayta213/youtube-agent-skill) (13 YouTube skills, `yt-*`)
+  - [`facebook-agent-skill`](https://github.com/kayta213/facebook-agent-skill) (13 Facebook skills, `fb-*`)
+  - [`threads-agent-skill`](https://github.com/kayta213/threads-agent-skill) (12 Meta Threads skills, `th-*`)
+  - [`instagram-agent-skill` (fork)](https://github.com/kayta213/instagram-agent-skill) (upstream by Jake Schincariol)
   - [`Bahasabening`](https://github.com/alkhayaadity/Bahasabening) (open-source Indonesian prompt & token compressor)
 
 ## License
