@@ -304,6 +304,10 @@ plugin.json                            Antigravity plugin manifest
 .claude-plugin/plugin.json             Claude Code plugin manifest
 .claude-plugin/marketplace.json        Claude Code marketplace manifest
 templates/voice.md                     Creator voice & proof profile template
+templates/voice-id.md                  Bahasa Indonesia creator voice profile template
+tests/test_tools.py                    Automated unittest & CLI test suite
+.github/workflows/ci.yml               GitHub Actions CI (Python 3.10 & 3.12)
+CONTRIBUTING.md                        Contribution guide for formulas, slop, and tests
 skills/tt-video/hooks.json             26 TikTok-native hook formulas + regexes
 skills/tt-video/hookscore.py           5-property hook scorer (EN + ID)
 skills/tt-video/beats.py               2.0s/3.0s timed beat sheet estimator (175 wpm)
@@ -318,11 +322,22 @@ skills/tt-*/SKILL.md                   All 13 TikTok workflow skills
 
 ---
 
-## Credit
+## What Alkhaya Added
 
-Built by **Alkhaya** (`https://github.com/alkhayaadity`).
-Architecture, engineering honesty, and skill-pack structure inspired by Jake Schincariol's [`instagram-agent-skill`](https://github.com/Jakeschincariol/instagram-agent-skill).
+13 TikTok-native skills (`tt-video`, `tt-photo`, `tt-series`, `tt-stitch`, `tt-caption`, `tt-profile`, `tt-plan`, `tt-human`, `tt-comment`, `tt-reply`, `tt-repurpose`, `tt-viral`, `tt-audit`), 26 TikTok hook formulas, 1.5-2.0s hook & 175 wpm beat pacing, 4,000-char SEO + 100-char overlay caption linter, 100-point profile rubric, bilingual English + Bahasa Indonesia (`EN + ID`) scoring & humanizer support, Windows UTF-8 safe stdlib Python, Antigravity plugin manifest (`plugin.json`), automated `unittest` suite, and GitHub Actions CI.
+
+## Attribution & Alkhaya Social Agent Skill Suite
+
+- **Attribution (MIT License):** Architecture, verification honesty, 3-pass humanizer / 5-check detection structure, and the base English slop lexicon are derived from Jake Schincariol's [`instagram-agent-skill`](https://github.com/Jakeschincariol/instagram-agent-skill) (`Copyright (c) 2026 Jake Schincariol`, MIT License).
+- **Maintainer:** Built and maintained by **Alkhaya** ([github.com/alkhayaadity](https://github.com/alkhayaadity) | [lynk.id/al_zy](https://lynk.id/al_zy) | IG `@adityalkhaya` | TikTok `@zerovibecode` | YouTube `@mulaicodedari0`).
+- **Companion Repositories:**
+  - [`tiktok-agent-skill`](https://github.com/alkhayaadity/tiktok-agent-skill) (13 TikTok skills, `tt-*`)
+  - [`youtube-agent-skill`](https://github.com/alkhayaadity/youtube-agent-skill) (13 YouTube skills, `yt-*`)
+  - [`facebook-agent-skill`](https://github.com/alkhayaadity/facebook-agent-skill) (13 Facebook skills, `fb-*`)
+  - [`threads-agent-skill`](https://github.com/alkhayaadity/threads-agent-skill) (12 Meta Threads skills, `th-*`)
+  - [`instagram-agent-skill` (fork)](https://github.com/alkhayaadity/instagram-agent-skill) (upstream by Jake Schincariol)
+  - [`Bahasabening`](https://github.com/alkhayaadity/Bahasabening) (open-source Indonesian prompt & token compressor)
 
 ## License
 
-MIT.
+Dual-copyright MIT License: `Copyright (c) 2026 Alkhaya` and `Portions derived from instagram-agent-skill, Copyright (c) 2026 Jake Schincariol`. See [LICENSE](LICENSE).
