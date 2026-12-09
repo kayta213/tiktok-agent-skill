@@ -1,0 +1,13 @@
+{
+  "name": "tiktok-agent",
+  "description": "Thirteen skills that run a TikTok account: short-form scripts off 26 scored hook formulas with a 2-second beat sheet, Photo Mode slideshows, multi-part Series, Stitch & Duet scripts, viral outlier research, 4,000-character SEO caption linting, 100-point profile scoring, weekly plans, comments, 15s Reply-with-Video triage, repurposing, TikTok Studio audits, and a humanizer that strips AI slop before anything ships.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Alkhaya",
+    "url": "https://github.com/alkhayaadity"
+  },
+  "homepage": "https://github.com/alkhayaadity/tiktok-agent-skill",
+  "repository": "https://github.com/alkhayaadity/tiktok-agent-skill",
+  "license": "MIT",
+  "keywords": ["tiktok", "short-form", "content", "writing", "humanizer", "social", "marketing", "seo"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "tiktok-agent",
+  "displayName": "TikTok Agent",
+  "description": "Thirteen skills that run a TikTok account: short-form scripts off 26 scored hook formulas and 2-second beat sheets, Photo Mode slideshows, multi-part Series, Stitch & Duet scripts, viral outlier research, 4,000-character SEO caption linting, 100-point profile scoring, weekly plans, comments, 15s Reply-with-Video triage, repurposing, TikTok Studio audits, and a humanizer.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Alkhaya",
+    "url": "https://github.com/alkhayaadity"
+  },
+  "homepage": "https://github.com/alkhayaadity/tiktok-agent-skill",
+  "repository": "https://github.com/alkhayaadity/tiktok-agent-skill",
+  "suggestedPrompts": [
+    "Write a TikTok video script with 3 scored hook options and a 2-second beat sheet",
+    "Lint my TikTok caption for the 100-char overlay preview, SEO keywords, and hashtags",
+    "Score my TikTok profile out of 100 and rewrite my 30-char Name and 80-char Bio"
+  ]
+}

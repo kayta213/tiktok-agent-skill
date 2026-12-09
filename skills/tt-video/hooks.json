@@ -1,0 +1,302 @@
+{
+  "version": "1.0",
+  "note": "26 TikTok-native hook formulas. A TikTok has two hooks firing together in the first 1.5 to 2.0 seconds: the spoken first line and the on-screen hook card (plus the visual motion or Green Screen backdrop on Frame 0). Every formula carries a template, a filled example, an on-screen card, what it is best for, the usual failure trap, and a match regex used by swipe.py to classify real hooks found in the wild. Walk them in `classify_order` (most specific first, case-insensitive).",
+  "rules": [
+    "Write the spoken hook and the on-screen card separately. On-screen text must be 3 to 6 words, uppercase or high-contrast, readable in under one second.",
+    "Kill the 2-second runway. TikTok viewers scroll past in 1.5 to 2.0 seconds: start mid-claim, mid-action, or mid-receipt on Frame 0.",
+    "Say the exact figure. '$4,200' or 'Rp 500rb' holds attention; 'a lot of money' or 'mahal banget' gets swiped.",
+    "Never place the on-screen hook at the bottom or far right. Keep text inside the TikTok safe zone: roughly y=220 to y=1350 and clear of the right 180px icon rail.",
+    "Never use wait-bait ('wait till the end', 'part 2 in bio') as a substitute for tension. Earn second 3 with a real stake.",
+    "Match your spoken hook words to a real TikTok Search query when possible: TikTok indexes spoken audio, on-screen text, and caption text together."
+  ],
+  "hooks": [
+    {
+      "id": 1,
+      "name": "Cost Confession",
+      "template": "{Specific amount} is what {one mistake} cost me.",
+      "example": "$4,800 is what skipping one contract line cost me.",
+      "on_screen": "LOST $4,800 ON THIS",
+      "best_for": "Trust fast. For You viewers stop and finish videos where the creator admits a real, numbered loss.",
+      "trap": "A vague cost. 'It cost me months of stress' has no figure attached and gets scrolled.",
+      "match": "(?:\\$\\s?\\d[\\d,]*|rp\\s?\\d[\\d.,]*(?:rb|jt|k)?|\\b\\d[\\d.,]*\\s?(?:rb|jt|ribu|juta))\\s+(?:is|was|itu)\\b|\\bcost (?:me|us|him|her|them)\\b|\\blost\\b[^.!?]{0,25}(?:\\$\\s?\\d|rp\\s?\\d|\\d+\\s?(?:rb|jt|ribu|juta))|\\brugi\\b[^.!?]{0,25}(?:rp\\s?\\d|\\d+\\s?(?:rb|jt|ribu|juta))"
+    },
+    {
+      "id": 2,
+      "name": "Negative Command",
+      "template": "Stop {common habit}. Do {specific alternative} instead.",
+      "example": "Stop putting #fyp on your TikToks. Put three search phrases in line one instead.",
+      "on_screen": "STOP USING #FYP",
+      "best_for": "Saves and debate in the comments. Direct imperatives break passive scroll habits faster than statements.",
+      "trap": "Commanding people to stop a habit nobody actually does, or offering no replacement after 'stop'.",
+      "match": "^\\s*(?:stop|quit|never|don'?t|dont|jangan|berhenti)\\b[^.!?]{0,40}\\b(?:do|be|make|buy|use|start|say|post|send|take|put|charge|pakai|bikin|upload|posting|beli)?\\b|\\b(?:do not|don'?t|dont|never|jangan) (?:do|be|make|buy|use|start|say|post|take|put|pakai|bikin|upload|posting)\\b"
+    },
+    {
+      "id": 3,
+      "name": "POV",
+      "template": "POV: {exact uncomfortable moment your viewer recognizes in half a second}.",
+      "example": "POV: you hit 80,000 views on TikTok and still got zero link clicks.",
+      "on_screen": "POV: 80K VIEWS, 0 CLICKS",
+      "best_for": "High completion and shares. Places the viewer inside an awkward or funny moment before they process it as an ad or tip.",
+      "trap": "Using 'POV:' on a generic motivational quote instead of an actual first-person scene.",
+      "match": "^\\s*pov\\s*[:\\-]"
+    },
+    {
+      "id": 4,
+      "name": "Green Screen Receipt",
+      "template": "Look at {this screenshot/comment/dashboard} right behind me.",
+      "example": "Look at this 2-second retention graph right behind me.",
+      "on_screen": "LOOK AT THIS GRAPH",
+      "best_for": "Proof and commentary. The visual receipt behind your head gives viewers an immediate puzzle to decode while you talk.",
+      "trap": "Putting up a screenshot with font too tiny to read on a phone, or gesturing at nothing specific.",
+      "match": "\\b(?:right behind me|behind me|green ?screen|look at this (?:screenshot|graph|chart|email|dm|comment|invoice|receipt)|lihat (?:screenshot|grafik|bukti|komentar) ini)\\b"
+    },
+    {
+      "id": 5,
+      "name": "Stitch Pivot",
+      "template": "{3-5s borrowed clip claim}. Wait, here is what happened when we tested it.",
+      "example": "Except look at what happens to your reach the week after you try that.",
+      "on_screen": "WE TESTED THIS CLAIM",
+      "best_for": "Borrowing momentum from a trending claim in your niche without stealing the clip. Starts at Frame 0 of your cut.",
+      "trap": "Wasting 2 seconds of your half saying 'Hey guys I saw this video' after the viewer already watched the clip.",
+      "match": "^\\s*(?:except|wait,|no,|actually,|hold on,|stitch|duet)\\b[^.!?]{0,60}|\\b(?:when we tested|tried this for|what they left out|yang mereka nggak bilang)\\b"
+    },
+    {
+      "id": 6,
+      "name": "Storytime In Media Res",
+      "template": "...and that is when {the turn} with {specific constraint}.",
+      "example": "A client asked for a Rp 15jt refund four hours before launch. Here is the email.",
+      "on_screen": "4 HOURS BEFORE LAUNCH",
+      "best_for": "Storytimes with high full-watch rate. Dropping into the middle of chaos forces the viewer to wait for the context.",
+      "trap": "Taking 12 seconds of throat-clearing before reaching the turn, or dragging the ending into fake 'part 2' bait.",
+      "match": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:and (?:that'?s|that is|then) when|so (?:he|she|they|my client) (?:just )?(?:said|asked|sent|blocked|cancelled))\\b|\\b(?:four|two|three|five|\\d+)\\s+(?:hours?|minutes?|days?|jam|menit|hari)\\s+before\\b|\\bstorytime\\b"
+    },
+    {
+      "id": 7,
+      "name": "Nobody Tells You",
+      "template": "Nobody tells you that {uncomfortable truth about the outcome}.",
+      "example": "Nobody tells you that 200-view TikToks are how the platform tests your niche label.",
+      "on_screen": "THE 200-VIEW TEST",
+      "best_for": "Cold For You audiences. Positions you as the straight-talking insider saying the quiet part out loud.",
+      "trap": "Saying an obvious cliché nobody actually hides. If everyone agrees in second one, there is no tension.",
+      "match": "\\b(?:nobody|no one|nobody ever)\\s+(?:ever\\s+)?(?:tells|told|talks|talked|says|said|mentions|warns|teaches)\\b|\\bwhat (?:nobody|no one) (?:tells|says)\\b|\\b(?:nggak ada|tidak ada|jarang ada) yang bilang\\b"
+    },
+    {
+      "id": 8,
+      "name": "The Replacement",
+      "template": "This {cheap or free thing} replaced {expensive thing} for {price}.",
+      "example": "This free spreadsheet replaced our Rp 1,2jt monthly reporting tool.",
+      "on_screen": "RP 1,2JT -> FREE",
+      "best_for": "Tool demos, SaaS breakdowns, and gear reviews. The price contrast does the heavy lifting in one second.",
+      "trap": "Exaggerating. If the free tool only replaces half the workflow, name the exact half or comments will torch it.",
+      "match": "\\breplaced?\\b[^.!?]*(?:\\$\\s?\\d|rp\\s?\\d|\\bfree\\b|\\bgratis\\b)|(?:\\$\\s?\\d|rp\\s?\\d)[^.!?]*\\breplaced?\\b|\\binstead of paying\\b|\\bdaripada bayar\\b|\\bganti(?:in|kan)?\\b[^.!?]*(?:rp\\s?\\d|\\$\\s?\\d)"
+    },
+    {
+      "id": 9,
+      "name": "Time Collapse",
+      "template": "This used to take me {long time}. Now it takes {short time}.",
+      "example": "Editing captions used to take me 90 minutes. Now it takes 6 minutes.",
+      "on_screen": "90 MIN -> 6 MIN",
+      "best_for": "Workflow and productivity demos. Visual contrast reads instantly in a 1-second card.",
+      "trap": "An unbelievable gap like '3 weeks to 2 seconds'. Keep the before/after real enough to survive skepticism.",
+      "match": "\\bused to take\\b|\\bnow (?:it )?(?:only )?takes?\\b|\\btakes? (?:me )?\\d+\\s*(?:sec|seconds?|min|minutes?|hrs?|hours?|menit|detik|jam)\\b|\\bdulu butuh\\b[^.!?]{0,30}\\bsekarang\\b"
+    },
+    {
+      "id": 10,
+      "name": "The Receipt",
+      "template": "I {did specific action} for {N days}. Here are the real numbers.",
+      "example": "I posted one Search-targeted TikTok every morning for 30 days. Here are my real numbers.",
+      "on_screen": "30 DAYS. REAL NUMBERS.",
+      "best_for": "Experiments and case studies paired with a TikTok Studio screenshot or real dashboard.",
+      "trap": "Talking about numbers without ever flashing the actual screen recording or screenshot.",
+      "match": "\\bi\\s+\\w+(?:ed)?\\s+[^.!?]{0,65}\\bfor\\s+\\d+\\s+(?:days?|weeks?|months?|years?)\\b|\\bhere (?:are|is) (?:the|my)\\b[^.!?]*\\b(?:numbers|analytics|results|receipts|traffic)\\b|\\bselama\\s+\\d+\\s+(?:hari|minggu|bulan)\\b"
+    },
+    {
+      "id": 11,
+      "name": "Wrong Way, Right Way",
+      "template": "You are doing {thing} wrong, and it is not your fault. {The fix}.",
+      "example": "You are placing TikTok subtitles wrong, and it is not your fault. Keep them above y=1350.",
+      "on_screen": "FIX YOUR SAFE ZONE",
+      "best_for": "Tutorials and fixes. Pairing blame with the exact mechanism makes viewers save it for next time.",
+      "trap": "Lecturing the viewer ('you are doing it wrong') with smug tone and zero immediate fix.",
+      "match": "\\b(?:big(?:gest)?|common|the) mistake\\b|\\bmistake (?:that|people|i|you)\\b|\\byou'?(?:re| are) (?:doing|placing|writing|editing|pricing)\\b[^.!?]*\\bwrong\\b|\\bdoing (?:it|this) wrong\\b|\\bkesalahan\\b[^.!?]{0,30}\\b(?:sering|terbesar|fatal)\\b"
+    },
+    {
+      "id": 12,
+      "name": "Insider Leak",
+      "template": "I spent {N years} {inside the industry}. Here is what we never told buyers.",
+      "example": "I spent 4 years running TikTok ad accounts. Here is what agencies never put in the report.",
+      "on_screen": "4 YEARS RUNNING ADS",
+      "best_for": "Authority without bragging. Works on cold feeds when backed by specific mechanics nobody outside sees.",
+      "trap": "Promising an insider secret and delivering generic advice from page one of a blog.",
+      "match": "\\bi (?:spent|worked|ran|was|have been|managed)\\b[^.!?]*\\b\\d+\\s*\\+?\\s*(?:years?|tahun)\\b|\\bwe never (?:told|said|showed|put)\\b|\\bwhat (?:they|agencies|brands) never (?:tell you|put)\\b"
+    },
+    {
+      "id": 13,
+      "name": "The Steal",
+      "template": "Steal this {exact artifact}. It took me {time} to get right.",
+      "example": "Steal this 3-line invoice follow-up. It collected Rp 42jt in overdue retainers.",
+      "on_screen": "STEAL THIS SCRIPT",
+      "best_for": "Bookmarks/Saves and Shares. Give them an artifact they can literally screenshot off the frame.",
+      "trap": "Telling people to steal something you never actually show on screen.",
+      "match": "^\\s*steal\\b|\\bsteal (?:this|these|my)\\b|^\\s*(?:here'?s|this is) (?:the|my) (?:exact|literal)\\b|\\bsilakan tiru\\b|\\bcopy (?:aja|template ini)\\b"
+    },
+    {
+      "id": 14,
+      "name": "Numbered With A Favourite",
+      "template": "{N} {things} that {outcome}. Number {k} is the one nobody uses.",
+      "example": "Four TikTok Studio numbers that predict reach. Number three is buried at the bottom.",
+      "on_screen": "4 METRICS. #3 WINS.",
+      "best_for": "Mid-video retention. Calling out a favourite gives viewers a concrete anchor to stay past item two.",
+      "trap": "Listing 9 or 10 items in 25 seconds, or hyping a weak #3 ('be consistent').",
+      "match": "^\\s*(?:here are\\s+)?(?:\\d+|two|three|four|five|six|seven|dua|tiga|empat|lima|enam|tujuh)\\s+[\\w ]{2,45}\\b(?:that|which|to|yang)\\b|\\bnumber (?:\\d+|two|three|four|five|six|seven)\\b"
+    },
+    {
+      "id": 15,
+      "name": "Someone Else's Result",
+      "template": "One {person/account} hit {outcome} in {timeframe} by changing {one thing}.",
+      "example": "A 600-follower bakery hit 94,000 views after changing only the first frame text.",
+      "on_screen": "600 FOLLOWERS -> 94K VIEWS",
+      "best_for": "Proof when you are citing a client, student, or public case study instead of your own metrics.",
+      "trap": "Leaving out the specific lever so it sounds like lottery luck.",
+      "match": "\\b(?:one|a|this)\\s+(?:\\S+\\s+){0,2}(?:guy|girl|creator|student|founder|client|brand|account|bakery|shop|store|freelancer|orang|kreator|klien|toko)\\b[^.!?]{0,55}\\b(?:hit|grew|made|built|went|got|reached|did|naik|tembus|dapat)\\b|\\bthere (?:was|is) (?:one|a|this)\\b"
+    },
+    {
+      "id": 16,
+      "name": "Contrarian Flip",
+      "template": "{Common industry rule, flipped sharply}.",
+      "example": "Posting at the best time does nothing if your second two looks like a greeting.",
+      "on_screen": "POSTING TIME IS A MYTH",
+      "best_for": "Comment velocity. Viewers stop to check your reasoning or argue in the thread.",
+      "trap": "Being contrarian just to be annoying without backing it up by second five.",
+      "match": "^\\s*[A-Za-z][\\w' ]{2,40}\\b(?:finish|finishes|win|wins|lose|loses|beats?|is|are|does nothing|doesn'?t matter|is dead|is overrated|is a myth)\\b"
+    },
+    {
+      "id": 17,
+      "name": "The Reveal",
+      "template": "This is {the exact setup/object}, and it fixes {one concrete annoyance}.",
+      "example": "This Rp 180rb clip-on mic fixed the echo that killed my watch time.",
+      "on_screen": "RP 180RB MIC TEST",
+      "best_for": "Physical gear, software demos, or workspace reveals where the item is visible on Frame 0.",
+      "trap": "Holding up a product for 4 seconds before naming what problem it actually solved.",
+      "match": "^\\s*(?:so,?\\s+)?(?:this|these|here) (?:is|are)\\s+(?:the\\s+)?(?:new|my new|the exact)\\b|^\\s*this\\b[^.!?]{2,45}\\b(?:fixed|fixes|solves|replaced|changed|saved|bikin)\\b"
+    },
+    {
+      "id": 18,
+      "name": "If This, Then Watch",
+      "template": "If you {specific situation}, the next {N seconds} will save you {cost/time}.",
+      "example": "If your TikToks stall at 250 views every time, the next 20 seconds show where viewers drop.",
+      "on_screen": "STUCK AT 250 VIEWS?",
+      "best_for": "Qualifying buyers and search intent. Cuts broad traffic down to people with the exact symptom.",
+      "trap": "Opening with 'If you want to be successful' — too vague to stop anybody.",
+      "match": "^\\s*(?:if|kalau|kalo|jika) (?:you|your|kamu|kalian|akun|video)\\b"
+    },
+    {
+      "id": 19,
+      "name": "The Callout",
+      "template": "{Hyper-specific group}: this is the {lever/mistake} keeping you at {number}.",
+      "example": "Freelance editors charging under Rp 2jt per month: stop pricing by video length.",
+      "on_screen": "EDITORS UNDER RP 2JT",
+      "best_for": "High share/tag rate among peers in the exact micro-niche named.",
+      "trap": "Calling out 'Small business owners' or 'Creators' — far too wide to feel personal.",
+      "match": "^\\s*(?:every|all|any|buat|khusus)\\s+[\\w ]{3,45}[:,-]|^\\s*[a-z][\\w .-]{2,55}(?:ers|ists|ors|ants)\\b[^.!?]{0,45}[:,]"
+    },
+    {
+      "id": 20,
+      "name": "The Verbatim Question",
+      "template": "\"{Exact comment or question word-for-word}?\" Here is what actually works.",
+      "example": "\"Can I add a bio link under 1,000 followers?\" Here are the two real options.",
+      "on_screen": "UNDER 1,000 FOLLOWERS?",
+      "best_for": "TikTok Reply-with-Video and TikTok Search. The comment sticker on Frame 0 does half the hooking.",
+      "trap": "Polishing the viewer's question into stiff corporate grammar so it stops sounding real.",
+      "match": "^\\s*[\\\"“']?(?:how|what|what'?s|why|when|where|who|which|can|should|do|does|did|is|are|cara|kenapa|gimana|apakah|bisa gak)\\b[^?]{3,110}\\?"
+    },
+    {
+      "id": 21,
+      "name": "Head To Head",
+      "template": "{Option A} vs {Option B}. I tested both with {budget/time} and one was not close.",
+      "example": "Photo Mode vs talking-head video. I posted 10 of each and saves differed by 4x.",
+      "on_screen": "PHOTO MODE VS VIDEO",
+      "best_for": "Comments and saves. Viewers pick a side before second two and watch to see if they guessed right.",
+      "trap": "Sitting on the fence at the end ('both are great depending on your goals'). Pick a winner.",
+      "match": "\\b(?:vs\\.?|versus|dibanding)\\b|\\bdifferences? between\\b|\\bperbedaan\\b"
+    },
+    {
+      "id": 22,
+      "name": "Cold Open Demo",
+      "template": "{Hand or screen already moving at Frame 0.} Watch what happens when I {action}.",
+      "example": "Watch what happens to completion rate when I delete the first 1.5 seconds of this clip.",
+      "on_screen": "DELETE FIRST 1.5 SEC",
+      "best_for": "Screen recordings, edits, cooking, design, and builds where physical motion starts before a word finishes.",
+      "trap": "Taking six seconds to set up the screen before anything visibly changes.",
+      "match": "^\\s*(?:watch|look at) (?:what|this|how)\\b|^\\s*(?:lihat|coba lihat|tonton) (?:apa yang|ini)\\b"
+    },
+    {
+      "id": 23,
+      "name": "The Flop Record",
+      "template": "My first {N} TikToks averaged {low views}. Video {N+1} hit {high views}.",
+      "example": "My first 34 TikToks stayed under 400 views. Video 35 hit 118,000 from Search.",
+      "on_screen": "34 FLOPS -> 118K VIEWS",
+      "best_for": "Relatable proof for growing accounts. Strong save and comment rate.",
+      "trap": "Claiming 'I just stayed consistent' as the reason #35 broke out. Name the single structural change.",
+      "match": "\\b(?:my )?first\\s+\\d+\\s+(?:tiktoks?|videos?|reels?|posts?|uploads?|clients?|months?)\\b|\\b\\d+\\s+video pertama\\b"
+    },
+    {
+      "id": 24,
+      "name": "Permission",
+      "template": "You do not need {the expensive/hard thing everyone pushes}. You need {simpler thing}.",
+      "example": "You do not need a Sony camera for TikTok. You need window light and a cleaner first line.",
+      "on_screen": "SKIP THE CAMERA",
+      "best_for": "Bookmarks/saves. Removes an excuse blocking the viewer right now and replaces it with one doable action.",
+      "trap": "Removing the requirement without naming the real substitute in the next breath.",
+      "match": "\\byou (?:do not|don'?t|dont) need\\b|\\bkamu (?:nggak|gak|tidak) perlu\\b|\\bstop (?:buying|waiting for|worrying about)\\b"
+    },
+    {
+      "id": 25,
+      "name": "The Statistic",
+      "template": "{N}% of {group} {surprising measurable outcome}.",
+      "example": "62% of viewers decide within 2 seconds whether your TikTok gets skipped.",
+      "on_screen": "62% GONE IN 2 SECONDS",
+      "best_for": "Shares. A crisp stat people quote in group chats gets sent immediately.",
+      "trap": "Making up a rounded percentage you cannot trace to your own data or a real source.",
+      "match": "^\\s*\\d[\\d,.]*\\s?%|\\b\\d[\\d,.]*\\s?%\\s+(?:of|dari)\\b"
+    },
+    {
+      "id": 26,
+      "name": "The Superlative",
+      "template": "The {fastest / cheapest / only} way to {outcome} is {concrete answer}.",
+      "example": "The fastest way to fix dead TikTok views is cutting your greeting from every take.",
+      "on_screen": "FASTEST VIEW FIX",
+      "best_for": "Direct educational search hits. Simple claim with zero story overhead.",
+      "trap": "Delivering fluff after a big superlative ('the #1 secret is mindset'). Give a concrete lever.",
+      "match": "^\\s*(?:the\\s+)?(?:fastest|quickest|best|worst|biggest|cheapest|easiest|hardest|only|number one|#1|most effective)\\s+\\w+|\\bthe (?:fastest|cheapest|best|worst|only) way to\\b|\\bcara (?:tercepat|paling ampuh|termudah)\\b"
+    }
+  ],
+  "classify_order": [
+    3,
+    4,
+    1,
+    12,
+    25,
+    9,
+    8,
+    7,
+    23,
+    24,
+    11,
+    13,
+    26,
+    15,
+    17,
+    22,
+    21,
+    10,
+    20,
+    6,
+    18,
+    2,
+    5,
+    16,
+    14,
+    19
+  ]
+}

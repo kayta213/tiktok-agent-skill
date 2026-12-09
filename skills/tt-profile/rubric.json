@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "total": 100,
+  "note": "Twelve TikTok-native items totaling 100 points. Score honestly — most first-pass profiles land between 30 and 50. On TikTok, cold strangers arrive from the For You feed or TikTok Search and decide in roughly 2 seconds whether to tap Follow, binge a Playlist, or leave. That is why the 30-char searchable Name, 80-char Bio, 3 Pinned videos, and Playlists row carry the highest weight.",
+  "items": [
+    {
+      "id": "name_field",
+      "points": 12,
+      "full_marks": "Searchable Display Name within TikTok's strict 30-character cap (editable once every 7 days): '{Name} | {Searched Niche/Topic}', e.g. 'Raka | Freelance Contracts'. Indexed directly by TikTok Search.",
+      "common_fail": "First name only, decorative symbols, or generic title nobody types into TikTok Search."
+    },
+    {
+      "id": "bio_copy",
+      "points": 12,
+      "full_marks": "Uses TikTok's strict 80-character Bio limit cleanly across 1-2 crisp lines: who it is for / outcome + one concrete proof or next-step pointer. Zero wasted characters.",
+      "common_fail": "Over 80 chars (truncated or rejected), emoji-pipe identity soup ('Creator | Coffee | Dreamer'), or empty."
+    },
+    {
+      "id": "pinned_three",
+      "points": 12,
+      "full_marks": "Three Pinned videos at the top of the 3-column grid doing three deliberate jobs: (1) best proof / real case receipt, (2) clearest breakdown of what you help with or offer, (3) flagship origin or FAQ starter.",
+      "common_fail": "Nothing pinned (leaving whatever posted last at the top) or three random viral clips with zero context."
+    },
+    {
+      "id": "playlists_row",
+      "points": 8,
+      "full_marks": "Creator Playlists row active right above the video grid, named after searchable niche themes or Part X/Y series so cold visitors binge 3-5 videos in one session. (Note: if Playlists are not yet unlocked on a newer account, clear numbered Part X/Y covers substitute until unlocked.)",
+      "common_fail": "No Playlists despite having 20+ videos, or messy Playlist titles like 'Random' and 'Vlogs'."
+    },
+    {
+      "id": "link_in_bio",
+      "points": 8,
+      "full_marks": "One focused destination matching the bio promise (or TikTok Showcase/Shop if selling products). Accounts under 1,000 followers honestly note the 1,000-follower personal bio link threshold and point viewers to a pinned comment keyword, searchable handle, or verified Business setup rather than promising a dead 'link in bio' that does not exist.",
+      "common_fail": "Telling viewers 'click link in bio' when under 1,000 followers with no link slot, or dumping a 12-button link menu."
+    },
+    {
+      "id": "cover_legibility",
+      "points": 8,
+      "full_marks": "3-column profile grid covers carry crisp 3-5 word cover labels centered safely inside TikTok's ~3:4 profile grid crop of 9:16 uploads, telling a visitor at a glance what each video covers.",
+      "common_fail": "Nine unlabelled freeze-frames of the creator mid-blink with cover text clipped off the left/right edges."
+    },
+    {
+      "id": "photo",
+      "points": 6,
+      "full_marks": "High-contrast close-up face (roughly 60% of the circular avatar frame) or razor-sharp recognizable mark for faceless accounts, clearly readable at For You feed avatar size.",
+      "common_fail": "Dark full-body photo, tiny illegible logo text, or blurry screenshot."
+    },
+    {
+      "id": "handle",
+      "points": 6,
+      "full_marks": "Short, easy to spell after hearing once in a spoken CTA, aligned across platforms, free of stacked underscores or random trailing numbers.",
+      "common_fail": "Unpronounceable handle like '@user_9482_x' that fails TikTok Search recall."
+    },
+    {
+      "id": "niche_clarity",
+      "points": 8,
+      "full_marks": "First 6-9 videos in the grid unmistakably belong to one coherent search topic and audience, reinforcing TikTok's account-level topic graph.",
+      "common_fail": "Three unrelated niches mixed together (coding tip, cat meme, random vacation clip) confusing both viewers and TikTok Search."
+    },
+    {
+      "id": "recent_cadence",
+      "points": 8,
+      "full_marks": "Active upload within the last 5-7 days plus visible creator replies in recent video comment threads.",
+      "common_fail": "Months-old last upload or unanswered questions stacked in the comments."
+    },
+    {
+      "id": "reply_with_video_visibility",
+      "points": 6,
+      "full_marks": "Visible Reply-with-Video uploads (comment sticker shown on thumbnail/grid) demonstrating active audience conversation and real Q&A proof.",
+      "common_fail": "Zero Reply-with-Video posts ever made despite real audience questions sitting in comments."
+    },
+    {
+      "id": "conversion_readiness",
+      "points": 6,
+      "full_marks": "Bio promise, pinned video CTA, comment triage, and DM/link flow all point to the same clear next action without dead ends (keeping TikTok's mutual/restricted DM defaults in mind).",
+      "common_fail": "Video says 'DM me TEMPLATE' to strangers whose DM privacy blocks non-friends, or bio promises one thing while pinned videos push another."
+    }
+  ]
+}
